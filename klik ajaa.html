@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Good Night, Pretty!</title>
+    <style>
+        :root {
+            --pink-soft: #ffc0cb;
+            --pink-deep: #ff69b4;
+            --white: #ffffff;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background: linear-gradient(to bottom, #ffdde1, #ee9ca7);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            color: #d63384;
+            text-align: center;
+        }
+
+        /* Container Utama */
+        .card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            z-index: 10;
+            max-width: 90%;
+            border: 2px solid white;
+        }
+
+        h1 { font-size: 2rem; margin-bottom: 10px; }
+        p { font-size: 1.1rem; min-height: 3rem; }
+
+        /* Animasi Floating Elements */
+        .particle {
+            position: absolute;
+            pointer-events: none;
+            animation: float 10s linear infinite;
+            opacity: 0.8;
+            z-index: 1;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Tombol-tombol */
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 25px;
+            background: var(--pink-deep);
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(255, 105, 180, 0.3);
+        }
+
+        button:hover { transform: scale(1.05); background: #e05297; }
+
+        /* Modal Foto */
+        #photoFrame {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 20;
+            background: white;
+            padding: 10px;
+            border-radius: 15px;
+            box-shadow: 0 0 50px rgba(0,0,0,0.3);
+        }
+
+        #photoFrame img {
+            max-width: 300px;
+            border-radius: 10px;
+        }
+
+        .close-btn {
+            display: block;
+            margin-top: 10px;
+            color: red;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="particle-container"></div>
+
+    <div class="card">
+        <h1>Selamat Malam, Cantik! ✨</h1>
+        <p id="gombalan">Memuat kata-kata manis untukmu...</p>
+        
+        <div class="btn-group">
+            <button onclick="togglePhoto()">✨ Lihat Sesuatu yang Indah</button>
+            <button onclick="playMusic()">🎵 Putar Lagu Favorit</button>
+        </div>
+    </div>
+
+    <div id="photoFrame">
+        <img src="c:\Users\CARLOS NATANNAEL\OneDrive\Pictures\raraaaaaa.jpeg" alt="Pretty Face">
+        <span class="close-btn" onclick="togglePhoto()">[ Tutup ]</span>
+    </div>
+
+    <audio id="myAudio">
+        <source src="c:\Users\CARLOS NATANNAEL\Music\song coding.mpeg" type="audio/mpeg">
+    </audio>
+
+    <script>
+        // 1. Sistem Gombalan Acak
+        const gombalanList = [
+            "Tahu gak kenapa malam ini gak ada bintang? Karena bintangnya lagi baca tulisan ini.",
+            "Mimpi indah ya. Kalau mimpinya buruk, kabari aku, biar aku usir lewat doa.",
+            "Tidur yang nyenyak. Jangan begadang, nanti kecantikanmu berkurang 0,001%, aku gak rela!",
+            "Kalau kamu ngerasa dingin malam ini, itu kode dari alam supaya kamu ingat aku yang hangat.",
+            "Selamat tidur. Jangan lupa berdoa, terus lanjutin kangennya di mimpi ya!"
+        ];
+
+        document.getElementById('gombalan').innerText = gombalanList[Math.floor(Math.random() * gombalanList.length)];
+
+        // 2. Efek Partikel (Bunga, Love, Bintang)
+        function createParticles() {
+            const container = document.getElementById('particle-container');
+            const emojis = ['🌸', '❤️', '✨', '⭐', '🌹', '💖'];
+            
+            setInterval(() => {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+                particle.style.left = Math.random() * 100 + 'vw';
+                particle.style.fontSize = Math.random() * (30 - 15) + 15 + 'px';
+                particle.style.duration = Math.random() * (15 - 5) + 5 + 's';
+                
+                container.appendChild(particle);
+                
+                setTimeout(() => {
+                    particle.remove();
+                }, 10000);
+            }, 300);
+        }
+
+        // 3. Kontrol Foto
+        function togglePhoto() {
+            const frame = document.getElementById('photoFrame');
+            frame.style.display = (frame.style.display === 'block') ? 'none' : 'block';
+        }
+
+        // 4. Kontrol Musik
+        function playMusic() {
+            const audio = document.getElementById('myAudio');
+            if (audio.paused) {
+                audio.play();
+                alert("Memutar lagu spesial untukmu... 🎵");
+            } else {
+                audio.pause();
+            }
+        }
+
+        createParticles();
+    </script>
+</body>
+</html>
